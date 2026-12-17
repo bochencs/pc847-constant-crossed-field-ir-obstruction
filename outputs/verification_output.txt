@@ -1,0 +1,34 @@
+Symbolic one-interval characteristic and spin factors (8), (6) passed
+Clifford identities, external projectors and one-loop traces passed
+Symbolic free-Gaussian rank-one moments and Fourier derivative (20), (22) passed
+Full symbolic polarization identity (18)-(19) passed
+Flow, variance and logarithmic normalization checks passed
+Exact rational-function UV and soft limit tests passed
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'schur_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'interval_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'soft_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_finite_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.35.0 kernel accepted PC847.lean (4 theorems, standard axioms only)
+ALL VERIFICATION CHECKS PASSED
+f1 [-0.0993191 -0.54725895j  0.11492269-0.8794093j   0.21040869-0.98516838j
+  0.24280331-1.01850435j] extra [-0.02448368-0.13490771j  0.10530155-0.80578657j  0.34559922-1.61815287j
+  0.57660325-2.41871877j]
+0 [ 0.34104906+0.11363125j  0.51892677+1.6360974j   0.0048238 +3.64731481j
+ -0.35890897+5.3526558j ]
+1 [ 0.33014278+0.15375056j  0.41984038+1.69230489j -0.04170986+3.65229495j
+ -0.57877114+5.31270044j]
+2 [ 0.31944839+0.14788888j  0.39661465+1.82067286j -0.04253862+3.31736601j
+ -0.31137415+5.26341188j]
+3 [ 0.30651077+0.16188846j  0.40072696+1.76775743j -0.16103707+3.55326202j
+ -0.32778103+5.20943938j]
+R X B [[ 0.16782222-1.00468287e-01j  0.53062522+7.24432947e-01j
+   0.41042943+2.34316090e+00j  0.15297676+4.46443406e+00j]
+ [ 0.19236883+3.83909911e-01j -0.18992139+1.81557506e+00j
+  -0.80414921+2.82258861e+00j -1.11179334+3.24387441e+00j]
+ [-0.01141962-4.24412258e-03j -0.0119782 -5.01328821e-03j
+  -0.01199487-5.03718259e-03j -0.01199549-5.03782518e-03j]] spread [[1.50948032e-02 3.10587405e-02 6.79837549e-02 6.62968178e-02]
+ [1.04768856e-02 2.88219727e-02 5.02722786e-02 6.59566750e-02]
+ [4.41918046e-05 3.56917102e-05 3.54115800e-05 3.55177720e-05]] combined [ 0.32428775+0.14428979j  0.43402719+1.72920815j -0.06011544+3.54255945j
+ -0.39420882+5.28455188j]
+increment [ 0.04765923+0.6883213j  -0.21460342+0.78752846j -0.14509491+0.7565377j ] expected (-0.15457338725946076+0.6484000092482782j)
