@@ -1,13 +1,29 @@
 # A two-loop obstruction for the tree-shell prescription in PC-847
 
-## Result and conventions
+## 1. Result and conventions
 
 Let $r=\mu_\gamma/m$. With the conventions of PC-847, the two-loop Feynman-gauge tree-shell 1PI mass-operator coefficient satisfies
 $$
  \boxed{\displaystyle\lim_{r\downarrow0}{f_2(\chi;rm)\over\log(1/r)}
-       =-{2\over\pi} f_1(\chi;0) \qquad (0<\chi<\infty).}                 \tag{1}
+       =-{2\over\pi} f_1(\chi;0) \qquad (0<\chi<∞).}                 \tag{1}
 $$
-Here the semicolon followed by zero denotes a limit. The right side is nonzero for all sufficiently large **fixed finite** $\chi$, including $10^8$ as shown below. Thus the first alternative in clause 2 applies. No high-energy limit of a two-loop amplitude is needed. An important point in (1) is that the outer soft rainbow itself supplies $-3/\pi$ in units of $f_1$. Keeping just the on-shell field renormalization would give $+1/\pi$.
+Here the semicolon followed by zero denotes a limit. The Airy argument below gives $\Im f_1(\chi;0)<0$ for every fixed finite $\chi>0$. A separate elementary bound covers the witness $10^8$. Thus the first alternative in clause 2 applies. No high-energy limit of a two-loop amplitude is needed. An important point in (1) is that the outer soft rainbow itself supplies $-3/\pi$ in units of $f_1$. Keeping just the on-shell field renormalization would give $+1/\pi$.
+
+### What PC-847 fixes
+
+The following are verbatim excerpts from [PC-847, accepted proposal 16](https://github.com/OpenRSI-Foundation/physics-commons/issues/16), Statement, under “Conventions, gauge choice, renormalization, and order of infrared limits” and “Refutation”, first alternative. The excerpts are separate. The first two end immediately before displayed equations.
+
+> All UV counterterms ($\delta m(\mu_\gamma)$, $Z_2(\mu_\gamma)$, $Z_1(\mu_\gamma) = Z_2(\mu_\gamma)$, $Z_3(\mu_\gamma)$) are fixed by **zero-field ($F_{\mu\nu} = 0$) on-shell QED renormalization** at $p^2 = m^2$ and $l^2 = 0$ evaluated at the same photon mass $\mu_\gamma > 0$ (with no additional background-field $Z_2(F)$ external-leg rescaling applied to the 1PI mass operator); explicitly, the vacuum electron wave-function and mass counterterm Lagrangian is written using the **background-covariant derivative $D_\mu$** to preserve background gauge invariance,
+
+> Letting $M(p', p; \mu_\gamma) = (2\pi)^4\delta^{(4)}(p' - p)\,M(p; F, \mu_\gamma)$ denote this UV-renormalized Feynman-gauge 1PI Dirac mass operator at fixed renormalized $eF$ and nonzero $\mu_\gamma > 0$, and projecting onto free on-shell Dirac spinors $u_{p,s}$ ($(\slashed{p} - m)u_{p,s} = 0$, normalized by $\bar{u}_{p,s}u_{p,s'} = 2m\,\delta_{ss'}$), define the spin-averaged tree-shell ($p^2 = m^2$) invariant amplitude and dimensionless $L$-loop 1PI coefficients **at nonzero $\mu_\gamma > 0$**:
+
+> At each fixed loop order $L$, the target prescription takes **first the infrared limit $\mu_\gamma \to 0^+$ at fixed finite $\chi > 0$**,
+
+> **Failure of the finite photon-mass limit at fixed $\chi > 0$:** Demonstrate that $\lim_{\mu_\gamma \to 0^+} f_L(\chi; \mu_\gamma)$ fails to exist as a finite complex number at some $L \ge 2$ and $\chi > 0$ (e.g., an uncancelled $\ln(\mu_\gamma/m)$ or stronger IR divergence in the complete Feynman-gauge tree-shell 1PI sum); OR
+
+Thus $p^2=m^2$ enters twice, once in the **vacuum** subtraction conditions and once in the **field** matrix element between free Dirac spinors. A positive photon mass enters both. At $L=2$ there is no shift of the argument by the order-$\alpha$ mass operator. The question is about a specified, gauge- and prescription-dependent 1PI coefficient. Its infrared behavior need not describe an inclusive probability. Soft real-emission contributions in inclusive observables and the derivative and iteration terms from solving a pole equation address different quantities. No cancellation in either quantity is assumed here.
+
+### Conventions
 
 We use $m=1$, dimensionless momenta and Schwinger times, the metric $+---$, $p^2=1$, and $\langle J\rangle=\operatorname{tr}[(1+\not p)J]/2$. In particular $\langle 1\rangle=2$. Factor out $\alpha$ per loop. Write $\Delta$ for subtraction of the value at zero field, keeping the regulator, momentum and spin projection fixed. Use
 $$
@@ -30,7 +46,7 @@ This follows by taking commutators, using $f^3=0$. Both $f$ and the loop measure
 ## Integrals and counterterms
 
 Use $S_k=(\not P-\not k-1)^{-1}$ with Feynman prescription, represented by
-$-i\int_0^\infty ds\,(\not P-\not k+1)e^{isK_k}$, where $K_k=(\not P-\not k)^2-1$. Photon scalar resolvents have the same $-i$ representation. Below each integrated four-dimensional Gaussian contributes $-i/(16\pi^2)$ times its inverse squared parameter. From $-iM$, with vertices $ie\gamma^\mu$, electron propagator $iS$ and photon numerator $-ig$, the normalized one-loop proper-time prefactor is $c=1/(4\pi)$ and that for the two open-line graphs is $-ic^2$. There is one of each ordering. An insertion of a local matrix $J$ into the one-loop line has prefactor $-ic$ with two electron times. Equivalently the insertion replaces $S_k$ by $S_k J S_k$.
+$-i\int_0^∞ ds\,(\not P-\not k+1)e^{isK_k}$, where $K_k=(\not P-\not k)^2-1$. Photon scalar resolvents have the same $-i$ representation. Below each integrated four-dimensional Gaussian contributes $-i/(16\pi^2)$ times its inverse squared parameter. From $-iM$, with vertices $ie\gamma^\mu$, electron propagator $iS$ and photon numerator $-ig$, the normalized one-loop proper-time prefactor is $c=1/(4\pi)$ and that for the two open-line graphs is $-ic^2$. There is one of each ordering. An insertion of a local matrix $J$ into the one-loop line has prefactor $-ic$ with two electron times. Equivalently the insertion replaces $S_k$ by $S_k J S_k$.
 
 In order along the open line from the left, take three electron times $s_1,s_2,s_3$ between four gamma matrices. Photon times are $v,w$. The shifts of $P$ are minus the rows of $C(k_1,k_2)^t$, and the gamma indices contract in pairs as follows.
 $$
@@ -68,8 +84,8 @@ The Clifford relation gives $4[1+x+C(x)\chi^2s^2]$. Completing the square gives 
 
 For $r=0$ the $C$ term divided by $\chi^{2/3}$ has integrable majorant a constant times $C(x)x^{-2/3}Q^{-4/3}$ after scaling $s$ by $(\chi^2 xQ^2)^{-1/3}$. The subtracted constant term costs at most a constant times $\int_0^1[1+\log(1+\chi^2/x^2)]dx$ by bounding the exponential difference by $\min(1,\chi^2xQ^2 |s|^3/3)$ and using $e^{-x|s|/2}$. These estimates also give continuity at $r=0$ by domination. Consequently
 $$
- \lim_{\chi\to\infty}\chi^{-2/3} f_1(\chi;0)=
- {\rho^2\over\pi}\int_0^\infty y e^{-y^3/3}dy
+ \lim_{\chi\to∞}\chi^{-2/3} f_1(\chi;0)=
+ {\rho^2\over\pi}\int_0^∞ y e^{-y^3/3}dy
  \int_0^1 C(x)x^{-2/3}Q^{-4/3}dx\ne0.                               \tag{7}
 $$
 Both real integrals are strictly positive. This nonvanishing argument is independent of prior asymptotic calculations.
@@ -83,12 +99,18 @@ $$
  K_k=2i(1-nk)\partial_\phi+k^2-2pk-2ka\phi-\chi^2(nk)\phi^2+iN.
 $$
 Integrate its scalar potential along the translation and multiply the spin factor $1-s_jN$. Before each segment one may generate the numerator by inserting $\exp[-2iJ_j\cdot(P-k)]$ and applying $1+(i/2)\gamma\cdot\partial_{J_j}$ at zero. This translates by $2nJ_j$ and integrates $-2iJ_j\cdot(p+a\phi+n\chi^2\phi^2/2-k)$ along the unit translation parameter. End with $1-\phi N/2$. Keep the gamma matrices in their original order. All scalar phases here include the $i$ multiplying the segment potential. Integrate the components $k_{i+}$ in the decomposition $k_i=(nk_i)(p-n/2)+k_{i+}n+k_{i\perp}$ first. They impose $Gx=D-C^t(nJ)$ where $nJ$ is the vector of $nJ_j$. Integrate the transverse Gaussian by completing its square. The determinant factor, with the loop constants already extracted, is $U^{-2}$. Take source derivatives **after** these operations.
-* Alternatively commute all unshifted $e^{isK}$ to the right using (2). The time $t$ increases from the left and its origin may be shifted arbitrarily, by conjugating the whole integrated operator in (2). Each vertex is $L(t)\gamma$. In each interval put $k(t)=L(-t)\sum_i C_{ji}k_i$. Use $1+\not P-\not k(t)$ at the start, and the ordered product of $\exp[-2ik(t)\cdot P\,dt]$ along the interval, with the scalar Gaussian $\exp(i\sum G_{ij} k_i k_j-ir^2(v+w))$. This follows by splitting the exponential into infinitesimal factors, or differentiating in its upper endpoint. For sources in the numerator include atoms $J_j$ at the starts and scalar factors $e^{2iJ_j k(t_j)}$. For the resulting vector measure $dH$ (continuous part $k(t)dt$), $H=\int dH$, the ordered product on $E$ at zero is
+### Sign check for the ordered product in (8)
+
+Alternatively commute all unshifted $e^{isK}$ to the right using (2). The time $t$ increases from the left and its origin may be shifted arbitrarily, by conjugating the whole integrated operator in (2). Each vertex is $L(t)\gamma$. In each interval put $k(t)=L(-t)\sum_i C_{ji}k_i$. Use $1+\not P-\not k(t)$ at the start, and the ordered product of $\exp[-2ik(t)\cdot P\,dt]$ along the interval, with the scalar Gaussian $\exp(i\sum G_{ij} k_i k_j-ir^2(v+w))$. This follows by splitting the exponential into infinitesimal factors, or differentiating in its upper endpoint. For sources in the numerator include atoms $J_j$ at the starts and scalar factors $e^{2iJ_j k(t_j)}$. For the resulting vector measure $dH$ (continuous part $k(t)dt$), $H=\int dH$, the ordered product on $E$ at zero is
 $$
  (1-(nH)N)\exp\left[-2ipH-2i(Ha)(nH)-{4i\over3}\chi^2(nH)^3
              -2i\int_{t<u} dH(t)\cdot f\,dH(u)\right].                \tag{8}
 $$
-The central commutators give the double integral by the exponential product formula. Since $-2iH\cdot P=2H\cdot\partial-2i(Ha)\phi$, the characteristic from zero has $\phi=2\tau nH$ for $0\le\tau\le1$. The potential integrates to $-2i(Ha)nH$. Evaluating $E$ at $2H$ supplies the cubic phase and the spin factor on the far right of the gamma word. All terms beyond the Gaussian and the linear $pH$ are independent of every $k_{i+}$ and at most linear in transverse momenta. Thus this rule uses just Fourier deltas and ordinary Gaussian moments, with no division by any electron null momentum.
+For two atoms $A$ on the left and $B$ on the right, $[-2iA\cdot P,-2iB\cdot P]=-4iA\cdot fB$ is central. The half commutator in the product formula is therefore $-2iA\cdot fB$. One can check the order without using commutators. In units of $-2i$ the potential of the two consecutive translations integrates to
+$$
+ (Aa)(nA)+(Ba)(2nA+nB).
+$$
+Subtract the single-translation value $((A+B)a)(n(A+B))$. The remainder is $(nA)(aB)-(aA)(nB)=A\cdot fB$. Summing over ordered pairs gives exactly the last term of (8). A self-pair vanishes by antisymmetry. This fixes the sign independently of the endpoint calculation. Since $-2iH\cdot P=2H\cdot\partial-2i(Ha)\phi$, the characteristic from zero has $\phi=2\tau nH$ for $0\le\tau\le1$. The potential integrates to $-2i(Ha)nH$. Evaluating $E$ at $2H$ supplies the cubic phase and the spin factor on the far right of the gamma word. All terms beyond the Gaussian and the linear $pH$ are independent of every $k_{i+}$ and at most linear in transverse momenta. Thus this rule uses just Fourier deltas and ordinary Gaussian moments, with no division by any electron null momentum.
 
 For one interval $[0,s]$ without sources, write $x=nk$, $Q=1-x$. Then $H=sk-s^2fk+2s^3f^2k/3$, $nH=sx$, $Ha=ska-\chi^2s^2x$ and $k(t)\cdot f k(u)=2\chi^2x^2(t-u)$. The ordered integral is $-\chi^2s^3x^2/3$. Thus (8) gives precisely $-2is pk+2iQs^2ka-4i\chi^2xQ^2s^3/3$ before the common Gaussian. Also $L(s)\gamma=(1-sN)\gamma(1+sN)$ by (2), so $[L(s)\gamma](1-sxN)=(1-sN)\gamma(1+sQN)$. These are the phase and spin factors used in (6).
 
@@ -98,6 +120,8 @@ $$
  =p-k+n(2ska-2\chi^2xQs^2).
 $$
 The endpoint spin derivative vanishes after contraction since $\not n [L(s)\gamma_\mu]N=2n_\mu N$ and $\not n N=0$. Thus the numerator also agrees with the direct translation before the Gaussian average in (6).
+
+### Damping on the common ray
 
 At zero sources the field-dependent scalar phase is $-i\chi^2 B$. To see its sign, use the first rule with real positive times. Set $y(0)=0,\ y'=q_j$ on the three consecutive intervals $I_j$ of lengths $s_j$. Write $C_i(t)$ for the indicator of photon $i$ along the line, and $d(t)=\sum C_i(t)x_i$. Then
 $$
@@ -181,9 +205,11 @@ The polynomials in $E_i$ can be absorbed in the damping, leaving $C\exp[-c_0\sum
 
 In $X$ the measure in electron lengths is $dD_1\,dD_2\,db$ with $0<b<\min D_i$. Hence for large lengths the total is bounded by an integral of $\min(D_1,D_2)/[(1+D_1)^2(1+D_2)^2]$, which converges by doing the larger integral first. The unit subgraphs give an integrable $dD_{\rm long}/(1+D_{\rm long})^2$. In $R$ let $S=D_1$, $u=D_2$, and split $s_1+s_3=S-u$ uniformly. The measure is $(S-u)dS\,du$ times the split fraction differential. There is now at most $dS/S$ times a finite inner measure, with tail in $u\ge B_0\ge1$ bounded by $C/(1+B_0)$. These bounds are independent of $r$. They include simultaneous soft limits and light-cone endpoints. The independent outer mass-insertion product obeys the same outer estimates, by (8) with a local insertion and the integrable vacuum mass weight for $|h|>1$.
 
-### The surviving integrand
+## Two derivations of the outer soft logarithm
 
-Keep the inner variables fixed in the interior and $v/|S|^\nu$ fixed on its ray. Take $|S|\to\infty$ and $r^2 |S|^\nu\to0$. In (8) the scaled long momentum at either numerator goes to zero. In field the integral of $L(-t)k_1$ over the long interval has only an $n$ component to leading order. In fact its transverse components are $O(1/|S|)$ and its null projection is $O(1/|S|^2)$, with these estimates holding for all partial intervals. Its contraction with $f$ vanishes to leading order. Its surviving linear exponential involves only $nP=1$. The off-diagonal scaled loop entries vanish. These coefficient limits commute with all finite moment operations since the limiting Fourier and transverse matrices are invertible. The resulting long scalar Gaussian has exactly the leading one-loop phase $-i\chi^2 S^4/(3v)$ by (6) or (9). In vacuum $L=1$ and $P=p$ on the plane wave, yielding $-i S^2/v$. In both cases $U$ factors to leading order as $v(u+w)$. The hard block is exactly its one-loop operator on $E$ with the local subtractions, since its center is at the chosen origin.
+### Method A. Split length, spin projection and reciprocal photon time
+
+Keep the inner variables fixed in the interior and $v/|S|^\nu$ fixed on its ray. Take $|S|\to∞$ and $r^2 |S|^\nu\to0$. In (8) the scaled long momentum at either numerator goes to zero. In field the integral of $L(-t)k_1$ over the long interval has only an $n$ component to leading order. In fact its transverse components are $O(1/|S|)$ and its null projection is $O(1/|S|^2)$, with these estimates holding for all partial intervals. Its contraction with $f$ vanishes to leading order. Its surviving linear exponential involves only $nP=1$. The off-diagonal scaled loop entries vanish. These coefficient limits commute with all finite moment operations since the limiting Fourier and transverse matrices are invertible. The resulting long scalar Gaussian has exactly the leading one-loop phase $-i\chi^2 S^4/(3v)$ by (6) or (9). In vacuum $L=1$ and $P=p$ on the plane wave, yielding $-i S^2/v$. In both cases $U$ factors to leading order as $v(u+w)$. The hard block is exactly its one-loop operator on $E$ with the local subtractions, since its center is at the chosen origin.
 
 In field the outer gamma contraction divided by $S^2$ tends to $2\chi^2 n\otimes n$ by (2). Thus on the Ritus spin space the hard matrix $J$ occurs as
 $$
@@ -191,12 +217,118 @@ $$
 $$
 This step uses $\not n E=E\not n$ before moving the two outer numerators onto the Ritus space. In vacuum use $\gamma^\mu$ and $\gamma_\mu$ instead for the same factor 4, since $(1+\not p)\gamma^\mu(1+\not p)=2p^\mu(1+\not p)$. The wave subtraction vanishes in both projections. The mass term subtracts the vacuum value of the hard loop, including the separately integrated $|h|>1$ part. Consequently the vacuum coefficient vanishes and the field hard coefficient is $f_1(\chi;0)$. For the separate product $S$ denotes the outside sum alone, which gives the same logarithmic measure.
 
-For clarity, the limiting coefficient per $dS/S$ in field follows from
+Set $s=|S|$, $S=\rho s$, $v=\rho V$, $a_\chi=\chi^2/3$. The extra electron resolvent supplies $-i$, the outer Gaussian and coupling give $c=1/(4\pi)$, and there is one nested ordering. At fixed $u$ the change from $s_1,s_3$ to $S$ and the split has Jacobian $S-u$, asymptotic to $S$. The split fraction integrates to one. In the cyclic trace with $R_p=1+\not p$, $R_p\not n R_p=2R_p$ twice gives $R_p\not n R_p\not n R_p=4R_p$. The relative vertex rotation has quadratic coefficient $+2 f^2$ for either orientation. These are distinct factors of 4 and $2\chi^2 S^2$. With the hard matrix element factored out, the homogeneous outer integral is
 $$
- -ic\,8\chi^2 S^3 dS\int_{\rho\mathbb R_+}{dv\over v^2}
-             e^{-i\chi^2 S^4/(3v)}=-24c\,{dS\over S}.                  \tag{16}
+ (-ic)\,S\,dS\,(2\chi^2 S^2)\,4
+ \int_{\rho\mathbb R_+}{dv\over v^2}\,
+ e^{-i\chi^2 S^4/(3v)-ir^2v}
+ =-24c\,{ds\over s}\,\Psi(a_\chi r^2s^4),                              \tag{16}
 $$
-Here the factors are the insertion prefactor, two gamma rotations, the trace identity and the split length. The integral is elementary by the substitution $1/v$ and $\rho^3=-i$. To justify extracting the coefficient, write $|S|=r^{-t}$ on $|S|\ge1$. After division by $\log(1/r)$ the measure is $dt$. For $0<t<2/\nu$ the above limits hold by dominated convergence in the scaled photon variable, the split and the short loop, using the majorants and the uniform short tail already proved. For $t>2/\nu$ the limit is zero. The retained exponential bound gives an integrable tail in $t$ for $r<e^{-1}$, and the bounded-length and exponentially suppressed sectors contribute zero after division. Thus the rainbow contributes $-24c(2/4) f_1=-3 f_1/\pi$ in (1). This calculation explains why a cutoff inferred only from the oscillatory phase of an uninserted one-loop diagram would be misleading.
+$$
+ \Psi(z)=\int_0^∞ e^{-y-i\rho z/y}\,dy,\qquad y={a_\chi s^4\over V}.
+$$
+Indeed $\rho^3=-i$ and at $r=0$ the reciprocal-time integral is $1/(\rho a_\chi s^4)=3/(i\chi^2S^4)$. Equivalently set $1/v=\xi^3$ on the reciprocal ray. The measure with limits reversed is **$3\xi^2d\xi$**, so integrating the cubic exponential gives the same factor. The phase product is $(-i)/i=-1$. Thus the density per $d\log s$ is $-24c=-6/\pi$, before the window length is applied.
+
+**Why precisely half a logarithm.** The contributing photon time scales as $V\sim a_\chi s^4$. The real mass damping is $e^{-r^2V/2}$. For $0<z\le1$, $|\Psi(z)-1|\le C\sqrt z$ by $|1-e^{-i\rho z/y}|\le C(z/y)^{1/2}$. For $z\ge1$, $y/2+z/(2y)\ge\sqrt z$ gives $|\Psi(z)|\le 2e^{-\sqrt z}$. Consequently the replacement by a step at $z=1$ costs a bounded integral against $dz/(4z)$. Shifting the endpoint by the fixed factor $a_\chi^{-1/4}$ also costs $O_\chi(1)$. Hence
+$$
+ \int_1^∞\Psi(a_\chi r^2s^4){ds\over s}
+ =\int_1^{r^{-1/2}}{ds\over s}+O_\chi(1)
+ ={1\over2}\log(1/r)+O_\chi(1).
+$$
+The window is exact at logarithmic order. The regulated integrand has a smooth transition.
+
+**Control of the replacement by the soft integrand.** For (1) alone, put $s=r^{-\tau}$ above 1. After division by $\log(1/r)$ the measure is $d\tau$. The majorants after (15) and the uniform inner tail allow the fixed-parameter limit for $0<\tau<2/\nu$. For $\tau>2/\nu$ the retained mass damping gives zero in the limit and an integrable majorant for $r<e^{-1}$. This applies to both field and vacuum and to the separate local product.
+
+One can also bound the error before dividing by the logarithm. Here are details to separate the endpoint estimate from pointwise convergence. Keep the outer mass exponential exact. At fixed large $s$, truncate $V/s^\nu$ and $|h|=|u+w|$ to $[1/M,M]$ with $M>2$. The error per $d\log s$ is $O(M^{-1/4})$ plus exponentially small long-duration sectors. For the outer variable use the $z^{-2}\exp(-c_2 z^{-1/4})$ envelope above. For small $h$ use the subtracted $d|h|$ bound. For $|h|>M$ first remove $|u|>M^{1/4}$ by the inner tail estimate. Otherwise $|w|\ge M/2$ for large $M$ and the integrated cost is at most
+$$
+ C\int_0^{M^{1/4}}(1+b)^{\nu-2}db\int_{M/2}^∞{dW\over W^2}
+ =O(M^{-1/4}).
+$$
+The separate mass weight costs $O(M^{-1/2})$. These bounds hold for the limiting hard block too.
+
+On the retained set the error from the large-$s$ expansion is at most $C M^k/s$ for some fixed $k$ when $s>2M$. To see the uniformity, use the scaled variables in (15) with scale $s$ for the long photon and unscaled short variables. In the two matrices the product of diagonal entries is bounded below by a constant times $M^{-2}$ and the determinant by half this product, by the Schur estimate. This holds along $0\le 1/s'\le1/s$ with fixed scaled photon time, inner times and split. All entries and their first derivatives in $1/s'$ are polynomials with coefficients bounded by powers of $M$ (the long interval endpoints occur divided by $s'$). The inverse matrices, finitely many moments, phases and their derivatives therefore have polynomial bounds. The phase exponentials have modulus at most one. The short denominators are controlled by $|h|\ge1/M$, and the integration volume costs only another power of $M$. The separate insertion uses the one-dimensional version of the same estimate. Taking $M=s^\epsilon$ with $0<\epsilon<1/(k+1)$ gives an integrable error. This argument can be made at the actual inner mass, since its exponential is independent of $s'$ and bounded by one. The resulting hard factor is $f_1(\chi;r)$, with the entire vacuum mass subtraction included. Its difference from $f_1(\chi;0)$ is $O(r^{1/4})$ by the same inner tail with $M=1/r$ and $|1-e^{-ir^2w}|\le C r$ below it. This rate also suffices in (13).
+
+**Vacuum comparison and the role of the prescription.** For a test hard insertion in vacuum the linear proper-time phase gives $S^2/v$ after the Gaussian. There is no quadratic vertex rotation. The integral $1/(i S^2)$ times $(-ic)4S\,dS$ gives $-4c\,ds/s$. Now $V\sim s^2$, so the upper scale is $r^{-1}$ and the coefficient is $-1/\pi$. This would cancel the $+1/\pi$ wave term for the same insertion. In the actual vacuum graph the on-shell mass subtraction has already set the projected hard remainder to zero. At fixed $\chi>0$ the acceleration phase is cubic in electron time at fixed fraction, giving $\chi^2 S^4/(3v)$ at small fraction. The spin weight and the window both change. Neither change occurs in the OS subtraction fixed at $F=0$.
+
+Thus in the UV-finite grouping (12), **before** the residual wave and vertex term, $\Delta R_*$ alone supplies $(-6/\pi)(1/2) f_1(\chi;0)\log(1/r)$. The crossed and bubble terms are bounded. An unregulated raw diagram would still contain UV divergences. The coefficient just obtained refers to its locally subtracted field difference. The external wave insertion vanishes, whereas two vertices and one internal line give $(2-1)z$ in (4). With the local terms restored the logarithmic part of (13) is $+4c=+1/\pi$. Adding gives
+$$
+ f_2(\chi;rm)=\left(-{3\over\pi}+{1\over\pi}\right) f_1(\chi;0)
+             \log{m\over\mu_\gamma}+O_\chi(1).
+$$
+In particular removing the positive logarithm would leave a larger divergence wherever $f_1$ is nonzero. This explains why the tree-shell failure cannot be attributed solely to the vacuum counterterm.
+
+### Method B. Integrate the inner loop first and take a Mellin residue
+
+This calculation starts with the unprojected inner loop at fixed outer momentum. It uses neither a relative rotation of the two outer vertices nor the value of the reciprocal-time integral in (16). We give the finite-mass formula as well, so the numerical test can be run without inserting a predicted coefficient.
+
+**Inner operator.** In this subsection use $B=\not P-\not k$, $D=B^2$, $U=1+B$, $q=n\cdot(P-k)$, $A_N=\{B,N\}/2$. Write $b=s_2$, $d=s_1+s_3$, $h=b+w$, $x=b/h$, $y=1-x$, $t=by$, $z=x/y$ and
+$$
+ K_b={4\over3}y(3-2x)\chi^2 b^2,\qquad
+ \kappa={\chi^2 x y^2 b^3\over3}={\chi^2 z t^3\over3}.
+$$
+The inner matrix, apart from $c\,dx\,dh/h$, is
+$$
+ [4-2yB+K_b q\not n+4tN-2(2-x)t A_N]\,
+ e^{-ixb-ir^2w-i\kappa q^2+it(D-1)}.                                \tag{16a}
+$$
+On an eigenfunction of the shifted Dirac operator with eigenmomentum $p'$, take $n'=n/q$, $a'=qa-n(a\cdot p')$ so $n'p'=1$, $a'p'=0$, $N'=N$, $-(a')^2=q^2\chi^2$. In the one-loop square completion preceding (6), the free exponent becomes $-ixb+iby(p'^2-1)$ by $b(p'^2-1)-b^2p'^2/h$. The field exponent uses $q^2\chi^2$. Before spin projection the Clifford word is
+$$
+ \gamma^\mu[1+y\not p'+yx b\not a'-
+ q^2\chi^2 b^2xy(2-3x)\not n'/3](1-bN)\gamma_\mu(1+byN).
+$$
+Use $\gamma^\mu\Gamma_{[j]}\gamma_\mu=(-1)^j(4-2j)\Gamma_{[j]}$ for a grade-$j$ blade and $\not p'N-\not a'=\{\not p',N\}/2$. The scalar and vector give $4-2y\not p'+K_b q^2\not n'$. The tensor and axial terms give $4tN-2(2-x)t\{\not p',N\}/2$. For the symbolic check on normalized axes one can set $p'=p+M n$ with arbitrary $M$, so $p'^2=1+2M$. Lifting back gives (16a). In this lifting $\not n$ and $N$ commute with the spin factor of the shifted eigenfunction. The expression is polynomial at $q=0$.
+
+**Both outside propagators.** The bracket commutes with $D$ since $[D,N]=[D,\not n]=0$. The split therefore gives $d\,dd$. Multiply the bracket on both sides by $U$. Use $U\not n U=(1-D)\not n+2qU$, $[B,A_N]=0$ and $2BA_N=DN+BNB$. The coefficients and outer traces, stripping the common outer exponential and determinant, are
+
+| matrix | coefficient in the sandwich | projected outer trace |
+|---|---|---|
+| $1$ | $4+4xD+2q^2K_b$ | $8$ |
+| $B$ | $8-2y(1+D)+2q^2K_b$ | $P_*-8-4\kappa q/G$ |
+| $\not n$ | $qK_b(1-D)$ | $-4$ |
+| $A_N$ | $t[8-2(2-x)(1+D)]$ | $-4\chi^2 q T(q+1)$ |
+| $BNB$ | $2xt$ | $16\chi^2 q^2 T$ |
+| $N$ | $t[4-2(2-x)D]$ | $0$ |
+
+Here $T=d+t$, $G=T+v$, $u=T/G$, $q=1-u$ after Fourier integration and $P_*=4[1+u+C(u)\chi^2T^2]$. For a direct trace recipe insert the indicated word before the outer evolution in the direct rule above (8), using one source per $B$ with zero time between them. For example the trace of $1$ is $\langle\gamma^\mu(1-TN)\gamma_\mu(1+TqN)\rangle=8$. The trace of $B$ follows by subtracting this from (6) and applying $(i/2G)\partial_{nk}$ to $e^{-i\kappa q^2}$ in the longitudinal term of coefficient $+4$ from $-k_+\not n$. For the $A_N$ and $BNB$ rows set $R=q\not p+\ell\gamma^1+j\gamma^2+k'\not n$. Applying the same trace map $W\mapsto\langle\gamma^\mu W(1-TN)\gamma_\mu(1+TqN)\rangle$ to $(RN+NR)/2$ and $RNR$ gives the displayed entries independent of $\ell,j,k'$. Indeed any longitudinal component next to $N$ vanishes since $\not n N=N\not n=0$. The remaining components commute with one another, so their symmetric Gaussian contractions are included by averaging the resulting polynomial, here constant. A derivative of the endpoint spin factor would also insert $\not n$ next to $N$. The table is for unit coefficients. The derivative acting on $2q^2K_b$ in the $B$ row adds $(+4)(i/2G)(-4qK_b)=-8i qK_b/G$. This term is independent of the derivative in the bubble below.
+
+All dependence on $D-1$ in the sandwich is linear. Use $(D-1)e^{id(D-1)}=-i\partial_d e^{id(D-1)}$ and integrate by parts against $d\,dd$ at fixed $b,w,v$. This replaces $D$ by $1+i/d$ in the table. The boundary at zero vanishes by the split length and at the far end by the regulated damping. Perform this operation with the UV regulator in place. A check **before** this step is to write the trace as $H_0+(D-1)H_1$ and the scalar exponential as $e^{i\Phi}$. The original numerator is $H_0+H_1\partial_d\Phi-i(\partial_d H_1-2H_1/G)$. The exact checker compares this expression, including the derivative of the determinant, against the direct source words with arbitrary $d$ on several rational families.
+
+**Finite-mass integral used in the test.** Define $A=4(1+x)$, $J=A+2q^2K_b$, $V=1/G=u/T$, $E_b=e^{-i\kappa q^2}$ and $E_m=e^{-it(z+r^2/x)}$. Including the split length, the table simplifies to
+$$
+\begin{aligned}
+ H={}&[(T-t)J-2iy](P_*-4\kappa qV)+4iA+4iqK_b-8i(T-t)qK_b V\\
+ &-16\chi^2 q u T(T-t)t x+8i\chi^2 q(q+1)Tt(2-x),\\
+ H_c={}&A(TP_*+4i)-2iyP_* .
+\end{aligned}
+$$
+In the raw graph change $d$ to $T=d+t$. In the two local terms use $T=d$. Their respective weights are $-A(TP_*+4i)E_m$ from $U^2$ and $+2iyP_*e^{-ih}$ from $U(B-1)U=(D-1)U$, using the smooth UV convention of (22). Since $dh/h=dt/t$ and $dT\,dv/G^2=dT\,du/T$ with limits ordered, the exact result is
+$$
+\begin{aligned}
+ \Delta R_*={}&-ic^2\Delta\int_{\rho\mathbb R_+}{dT\over T}\int_0^1 du\,
+ e^{-iT[u+r^2q/u]-i\chi^2 T^3u q^2/3}\int_0^1 dx\\
+ &\quad\times\left[
+ \int_0^T{dt\over t}E_m(E_b H-H_c)
+ -H_c\int_T^{\rho∞}{dt\over t}E_m+2iyP_*\log(x^2+yr^2)\right].       \tag{16b}
+\end{aligned}
+$$
+Indeed the last term integrates $2iyP_*(e^{-ih}-E_m)$ over the entire inner ray. Since $E_m=e^{-ih(x^2+yr^2)}$, the sign of the logarithm follows by differentiation in $x^2+yr^2$. At $t=0$, $E_b H=H_c$. Group before removing the cutoff and take the field difference at the common UV end. This change of variables does not modify the photon cutoff, which depends on $v,w$ alone.
+
+The script evaluates (16b) by cumulative Gauss–Legendre integration in $\log|t|$ on the same panels as $\log|T|$. It expands $E_b H-H_c$ in $TP_*,P_*,1,u/T,T,T^2$. The inner $x$ integration needs the moments of $1,x,z,z^2$ against $E_m E_b\,dx$ and $1,x$ against $E_m\,dx$ because $zx=z-x$, $zy=x$, $K_b=4\chi^2t^2(3+z)/3$. This is the function `columns`, checked symbolically against the unsimplified table. An antiderivative of each panel's Legendre interpolant gives all partial integrals on that panel. For $q>0.8$ only the integrated bracket is interpolated in $q$. The outer exponential is evaluated directly on a grid in $\log u$. The finite-mass calculation uses the full $Z(r)$ of (22) and independently integrates (6), including its vacuum subtraction.
+
+**Residue with the electron time integrated first.** For fixed inner data, the only $T^3$ term surviving as $u\to0$ is $TP_*J$. Its coefficient is $8\chi^2[4(1+x)+2K_b]$. Subtracting the local $8\chi^2 A$ with its own exponential gives exactly $8\chi^2 f_1(\chi;0)$ after the inner integration and one factor of $c$. In vacuum $P_*$ stays bounded and the possible leading $T$ term cancels between raw and mass. These are direct consequences of (16a) and the table. The bounds after (15) justify first taking compact inner sets and then removing them. At fixed hard parameters $T$ differs from $S$ by a bounded amount and $u\sim T/v$. The leading measure divided by the hard coefficient is therefore
+$$
+ -8ic\chi^2\int_0^1du\int_{\rho\mathbb R_+}T^2\,dT\,
+   \exp[-i\chi^2 uT^3/3-i r^2 T/u].
+$$
+The replacement can also be seen by using $u'=S/v$ in the homogeneous term and renaming the variables. Extending $|T|$ down to zero for $u<1$ costs a bounded integral of $|T|^2$. Omitting $u'>1$ at $|S|>1$ costs an exponentially convergent tail. Neither endpoint can change the pole.
+
+Take the Mellin transform in $r^2$ with variable $s$, $0<\Re s<3$. Write $T=\rho L$. The mass integral gives $\Gamma(s)(i\rho)^{-s}u^s L^{-s}$, and the electron integral is a gamma integral in $L^3$. The transform is
+$$
+ -8ic\chi^2\rho^3\,\Gamma(s)(i\rho)^{-s}
+ {1\over3}\left({3\over\chi^2}\right)^{1-s/3}
+ \Gamma(1-s/3)\underbrace{\int_0^1 u^{4s/3-1}\,du}_{3/(4s)}.
+$$
+Its double pole has coefficient $-6c$. Inversion gives $-6c\log(1/r^2)=-12c\log(1/r)$, hence **$-3/\pi$** per $\log(1/r)$. For example shift the inversion line to $\Re s=-1/2$. The two gamma factors give exponential decay $e^{-2\pi|\Im s|/3}$ up to powers, while the complex phase costs at most $e^{\pi|\Im s|/3}$. The simple-pole part gives a constant. This extraction obtains the factor $3/4$ from a momentum-fraction pole without imposing a time window. As a separate one-dimensional check of (16), the script integrates $\Psi(z)=w K_1(w)$, $w=2\sqrt{i\rho z}$ on the principal branch, in $\log s$. The finite-mass table uses (16b), independently of this profile.
 
 ## Polarization insertion
 
@@ -238,6 +370,8 @@ $$
 Juxtaposed vectors here denote outer products. For an explicit algebraic check of this reduction put $V=2d A_t Q_0 k,\ V'=2d A_{t'} Q_0 k$, so
 $V=(1-u)[1-t f+(t^2-hd)f^2/3]k$ and interchange $t,t'$ for $V'$. In $-\mathrm{tr}[\gamma^\mu\not V(1-tN)\gamma^\nu\not V'(1-t'N)]/4$ retain the even part. The coefficients after adding $gW'$ and the preceding two $f^2$ terms are $2\beta,-2\beta$ for $gk^2,kk$ and $2h^2\beta(1-\beta)/3,2h^2\beta(1+2\beta)/3$ for the two rank-one field tensors. One way to perform the expansion without tensor identities is to take $p=(1,0,0,0)$, $n=(1,0,0,1)$, and $a$ and its transverse perpendicular along the first two spatial axes. Then $N=\not n\not a$, $\tilde f$ uses the perpendicular in place of $a$, and the alternating pairing rule above proves the component identity by polynomial multiplication. The accompanying verifier performs all components with symbolic $k,u,h,\chi$. No polarization basis singular at $nk=0$ is required.
 
+### Sign check for the Ward reduction and the bubble code
+
 Here is a scalar integral for the entire field difference, also specifying normalizations for reproduction. Write $T=s+v$, $G=T+\beta h$, $x=s/G$, $Q=1-x$, $D=\chi^2 h^3\beta^2 x/(3G)$ and set
 $$
  \begin{split}
@@ -254,6 +388,15 @@ $$
 $$
 $J_T$ uses $h=0$ in $J_G$. To derive this, the closed fermion sign, two vertices, two proper-time propagators, the Gaussian $-i/(16\pi^2)$ and the trace factor 4 give $-i\alpha/\pi$ times (19) in the photon insertion. The two photon factors give $v\,dv$. The $kk$ term vanishes between tree-shell states after integration. Indeed $\not k=S_0^{-1}-S_k^{-1}$, so the two endpoint inverse operators give zero, leaving $-\not k$ whose integral against the even weight vanishes, with symmetric UV regularization. For $k^2g$ use $k^2=(k^2-r^2)+r^2$, equivalently integrate by parts in $v$.
 
+In detail, write $A=S_0^{-1}$, $C=S_k^{-1}$. Then $(A-C)S_k(A-C)=A S_k A-2A+C$ reduces between tree states to $C-A=-\not k$. The adjoint external equation is used on the left. The transverse vacuum subtraction in (19) is made **before** this Ward reduction. In particular it removes the scalar vacuum value at zero argument even though the open photon has mass. The relative phase of the extra photon and the loop is $(-i)^2(-i)=i$. With $v$ the sum of the photon times this gives $iv$. Accordingly
+$$
+ {k^2\over(k^2-r^2)^2}={1\over k^2-r^2}+{r^2\over(k^2-r^2)^2},
+ \qquad
+ \int dv\,v e^{-ir^2v}\partial_v e^{ivk^2}
+ =-\int dv\,(1-ir^2v)e^{iv(k^2-r^2)}
+$$
+with the Feynman prescription understood. The boundary at zero has a factor $v$, and at the far end one uses the initial Abel regulator. Dropping the second fraction would lose the $+ir^2v$ in the metric term. The scalar subtraction gives $J_G-J_T$ since only the first term contains $e^{iW}$. In the tensor term the same relative phase gives $+iv$, with no integration by parts.
+
 Write $\lambda=nk$. With Fourier factor $e^{2iG(\lambda-x)k_+}$ the normalized rule is
 $$
  k_+g(\lambda)\ \longmapsto\ {i\over 2G}g'(x).
@@ -261,6 +404,10 @@ $$
 Differentiating the remaining exponential gives the longitudinal mean in (6) increased by $Dn$. The $k_+$ coefficient is constant in the metric trace. For the two field traces contract the gammas with $fk/\chi$ or $\tilde f k/\chi$. In each trace the coefficient of $k_+$ is $-2\lambda^2$ because the longitudinal part of $-\not k$ contributes $-k_+\not n$ and each normalized field vector has square $-\lambda^2$ and is orthogonal to $n$. Thus the product rule adds $(i/2G)(-4x)=-2ix/G$ to both traces.
 
 Write $l,j$ for transverse coordinates along the field and its perpendicular. After the Fourier derivative, the second trace has terms $2\chi l s x^3+4j^2-2x^3-2ix/G$ and a longitudinal shift with transverse average $2K_0x^2$. The first replaces $4j^2$ by $4l^2+8\chi l s xQ$. The means of $l,j$ are $L,0$ and their variances are $-i/(2G)$, giving (20).
+
+For the Fourier sign use $k_+ e^{2iG(\lambda-x)k_+}=(2iG)^{-1}\partial_\lambda e^{2iG(\lambda-x)k_+}$. Transferring this derivative to the test function gives the plus $i$ above. The contribution $-2ix/G$ is distinct from the transverse variance $-2i/G$. Both must survive the free Gaussian check following (22). In the implementation, `moments.py` contains just $A,Z,R,X$ from the direct translation. The actual bubble is in `integral.py`. Its `gpart` is $2\beta(J_G-J_T)$, `pol` includes both field tensors, `rank_traces` includes the derivative once on each axis, and `ward_weight` combines the two terms. The extended run also differences the mass-dependent part of this weight.
+
+### Uniform bound after the sign checks
 
 We give bounds on (20), using length variables. Let $H=|h|$, $T_0=|T|$, $G_0=|G|=T_0+\beta H$. Since $|x|\le1$, the term $-2ix/G$ costs at most $2/G_0$. Including $|v|/G_0^2$ this gives at most $2|v|/G_0^3$ at small times, and $2/G_0\le2/T_0$ in the large-time trace bound below. All cubic phase terms damp on the common ray and the loop gives $e^{-H/2}$. The factor $1-ir^2v$ is bounded with half its photon damping.
 
@@ -276,9 +423,29 @@ Indeed $Q\ge1/2$ and each derivative of the phase in the shift costs at most a p
 These integrable bounds apply also with the stronger auxiliary loop damping. Thus the bubble is bounded as $r\downarrow0$. Together (12), (13), (16) and the crossed and polarization bounds prove (1).
 
 
+## A nonzero coefficient at every positive field
+
+One can determine the sign without a numerical witness. In (6) set $r=0$, $a_*=(\chi^2 xQ^2)^{1/3}$, $t=a_*s$ and $\zeta=x/a_*>0$. Define the Airy function here by
+$$
+ A(\zeta)={1\over\pi}\Re\int_{\rho\mathbb R_+}e^{-i(\zeta t+t^3/3)}dt .
+$$
+The rotated integral gives $A(0)>0$, $A=O(1/\zeta)$ and $A'=O(1/\zeta^2)$ at large $\zeta$, by bounding with $e^{-\zeta |t|/2}$. Integration by parts in $t$ gives $A''=\zeta A$ since the boundary term is purely imaginary. If $A$ vanished at a positive point, integrating $(AA')'=(A')^2+\zeta A^2$ from there to $+∞$ would force it to vanish identically by uniqueness. Thus $A>0$ and $-A'(\zeta)=\int_\zeta^∞ v A(v)\,dv$.
+
+The imaginary part of the subtracted constant integral divided by $\pi$ is
+$$
+ {1\over\pi}\Im\int_{\rho\mathbb R_+}
+ e^{-i\zeta t}(e^{-it^3/3}-1){dt\over t}=\int_\zeta^∞ A(v)\,dv .
+$$
+Its derivative is $-A(\zeta)$ because the free integral of $e^{-i\zeta t}$ is purely imaginary. Its limit at $+∞$ is zero by the cubic difference at the origin and the linear damping. The remaining $t\,dt$ integral gives $A'(\zeta)$ and $\chi^2/a_*^2=1/(\zeta Q^2)$. Hence the integrand of $\Im f_1$ in $dx$ is
+$$
+ (1+x)\int_\zeta^∞ A(v)\,dv+{C(x)\over\zeta Q^2}A'(\zeta)
+ \ \le\ -{3-4x+3x^2\over3Q}\int_\zeta^∞ A(v)\,dv <0 .
+$$
+The numerator is $3(x-2/3)^2+5/3$. Convergence at the two fraction endpoints follows from the majorants preceding (7). This proves $\Im f_1(\chi;0)<0$ for every finite $\chi>0$. The following elementary real-part witness is independent of that sign argument.
+
 ## A specific witness
 
-Take $\chi=10^8$ and multiply (6) at $r=0$ by $\pi \rho^{-2}\chi^{-2/3}$. In the $C$ term use the scaling of (7). Its weight is $W_0=2(3-2x)x^{-2/3}Q^{-1/3}/3$, with $2\le\int W_0\le18$ by the lower bound $(2/3)x^{-2/3}$ and splitting at $1/2$ for the upper bound. The leading positive integral is at least $2/3$ since $e^{-y^3/3}\ge2/3$ for $0\le y\le1$. The omitted linear phase is $e^{-i\rho y(x/(\chi Q))^{2/3}}$. On $Q\ge10^{-4}$ its deviation costs at most $18/400$, using $\int_0^\infty y^2e^{-y^3/3}dy=1$. On the remaining interval use $W_0\le4Q^{-1/3}$ and $\int_0^\infty y e^{-y^3/3}dy\le1/2+1$ by splitting at 1. The cost is at most $18/400$ again. For the subtracted $1+x$ term put $t=x|s|$ and split at $(x/\chi)^{2/3}$ and at 1. Its cost is bounded by
+Take $\chi=10^8$ and multiply (6) at $r=0$ by $\pi \rho^{-2}\chi^{-2/3}$. In the $C$ term use the scaling of (7). Its weight is $W_0=2(3-2x)x^{-2/3}Q^{-1/3}/3$, with $2\le\int W_0\le18$ by the lower bound $(2/3)x^{-2/3}$ and splitting at $1/2$ for the upper bound. The leading positive integral is at least $2/3$ since $e^{-y^3/3}\ge2/3$ for $0\le y\le1$. The omitted linear phase is $e^{-i\rho y(x/(\chi Q))^{2/3}}$. On $Q\ge10^{-4}$ its deviation costs at most $18/400$, using $\int_0^∞ y^2e^{-y^3/3}dy=1$. On the remaining interval use $W_0\le4Q^{-1/3}$ and $\int_0^∞ y e^{-y^3/3}dy\le1/2+1$ by splitting at 1. The cost is at most $18/400$ again. For the subtracted $1+x$ term put $t=x|s|$ and split at $(x/\chi)^{2/3}$ and at 1. Its cost is bounded by
 $$
  2\chi^{-2/3}\int_0^1 [1/9+(2/3)\log(\chi/x)+2]dx<1/100
 $$
@@ -334,20 +501,50 @@ These integral coefficients require no differentiation of an unknown amplitude. 
 
 ## Reproduction and scope
 
-The proof uses the loop expansion as prescribed in PC-847. Its scope is the specified Feynman-gauge quantity with vacuum OS electron normalization. In particular this conclusion gives no claim of a divergent physical inclusive rate or a divergent dressed pole. The ordinary self-energy graphs and the required counterterms exhaust the 1PI terms at this order. Diagrams with a single-photon connection to a tadpole are reducible. There is no finite phase or vacuum persistence factor in the construction.
+The proof uses the loop expansion as prescribed in PC-847. The ordinary self-energy graphs and required counterterms exhaust the 1PI terms at this order. Diagrams with a single-photon connection to a tadpole are reducible. There is no finite phase or vacuum persistence factor in the construction.
 
-The standalone file `verify_pc847.py` checks the one-interval characteristic and spin factors in (8), the free rank-one Gaussian moments in (20) and (22), the Clifford identities, the complete polarization polynomial, flow and moment identities, and the singular limits of the directly translated expressions using rational functions over Gaussian rationals, and compiles `PC847.lean` under Lean 4.35.0 (verifying the Schur, height-variance, and soft-moment bounds and the limiting nonexistence theorem under standard axioms only).
+### What the checks establish
 
-`generate.py` enumerates gamma words and constructs `moments.py` by symbolic source differentiation. The algebra of (22) also gives a practical integral at arbitrary field by replacing every $K_Y$ by $e^{i\Phi_Y} N_Y/U_Y^2$, every $K_1$ by the corresponding full one-loop integrand without the photon mass factor or $c$, and taking the field difference of the integrand in square brackets. Replace $\mathcal B_2$ by (20) and $c_{1,2}$ by (6). The numerical script `integral.py` evaluates this representation at $\chi=1$. It pairs field and vacuum at identical times, samples both characteristic photon scales, uses a logarithmic outer split-sum grid in the rainbow capped at 500000, and uses log-time product Gauss quadrature for (6). Ten fixed Sobol scrambles of $2^{20}$ points each give the following **diagnostic estimates**.
+* `verify_pc847.py` checks the two-atom translation and one-interval reduction in (8), the gamma traces, the full polarization identity (18)–(19), both Ward contractions and the massive integration by parts. It imports the actual trace and Ward weights from `integral.py`. An independent free Wick calculation recovers (22). The singular limits and the pre-integration-by-parts comparison with `moments.py` are exact tests on rational families. The off-shell Clifford word and six quadrature coefficients are symbolic identities. `generate.py` regenerates the four open-line words.
+* For the crossed term the integrated large-duration envelope is $2\int_0^∞ b(1+b)^{-3}db=1$. In the bubble the new $-2ix/G$ term is covered by the integrals of $T_0^2/(T_0+\beta H)^3$ near zero and $T_0^{-2}e^{-c_3|s|^4/T_0}$ at large times. The script checks the final majorant integrals, including the two $\beta$ endpoints. The inequalities reducing the graphs to them are analytic. This gives zero logarithmic weight for each of $\Delta X_*$ and $\mathcal B$. The corrected (8) yields the same hard operator as the direct translation in (6) and (16a), while the corrected bubble weight has a finite integral. Thus both sign checks leave (1) unchanged.
+* Lean 4.35.0 checks the Schur, height-variance and soft-moment inequalities, the logarithm of $\sqrt{1/r}$ and its coefficient arithmetic, and the final nonexistence implication conditional on the normalized limits. The field-theory reduction and Airy argument are analytic. The five axiom reports and all numerical rows are recorded in [the verification output](outputs/verification_output.txt).
 
-| $r$ | $f_1$ | $f_2$ |
-|---|---|---|
-| 0.1 | $-0.09932-0.54726i$ | $0.326+0.157i$ |
-| 0.01 | $0.11492-0.87941i$ | $0.427+1.706i$ |
-| 0.001 | $0.21041-0.98517i$ | $0.030+3.438i$ |
-| 0.0001 | $0.24280-1.01850i$ | $-0.410+5.072i$ |
+### Convergence at unit field
 
-A replay of the first 2048 points of the three diagram groups with 45-digit arithmetic gives a maximum absolute change of $9.83\times10^{-12}$ in the component means relative to double precision at those same points. For the bubble alone the maximum is $5.10\times10^{-16}$. The small sample by itself has considerable quadrature error. The large calculation has sampling and truncation errors and the table is not interval-certified. None of these numbers enters (1) or the witness bound.
+Set $\chi=1$. Write $Y(r)=\Delta R_*(r)+Z(r)f_1(1;r)$ in the smooth convention of (22), $r_k=10^{-k}$ and $D_kY=[Y(r_{k+1})-Y(r_k)]/\log 10$. The numerical target follows from (6) at **zero** photon mass,
+$$
+\begin{aligned}
+ f_1(1;0)&=0.258111576485-1.033913949320i,\\
+ -2 f_1(1;0)/\pi&=-0.164318933067+0.658210063064i,\\
+ -2 f_1(1;0)\log(10)/\pi&=-0.378358325778+1.515584679270i .
+\end{aligned}
+$$
+The second line is the normalized slope, the third the raw change per decade. The old comparison $-0.154573+0.648400i$ used $-2 f_1(1;10^{-4})/\pi$. Even the one-loop value was still changing at that mass.
+
+`verify_soft_rainbow_convergence.py` uses no random samples. The default rule has 20 Gauss points per width-two log panel, $\log |T|,\log |t|\in[-22,48]$, $\log z\in[-120,32]$, and $\log(u/0.2)\in[-110,0]$ on the small-$u$ branch. The remaining branch uses 80 points. Repeating with `--order 32 --pad 6` increases the order and extends both ends of the time and inner ratio grids and the small-$u$ tail. The normalized changes agree within $4\times10^{-9}$ throughout. This is a refinement check, without an interval error certificate.
+
+| $k$ | $D_k Y$ deterministic | absolute deviation | $D_k f_2$ all graphs | scramble SE | raw change in $f_2$ |
+|---:|---:|---:|---:|---:|---:|
+| 2 | $0.075579539+0.350103395i$ | 0.39 | $-0.17245242+0.75308474i$ | 0.00021 | $-0.39708637+1.73404170i$ |
+| 3 | $-0.047630014+0.519088026i$ | 0.182 | $-0.19115039+0.71017238i$ | 0.00011 | $-0.44014003+1.63523234i$ |
+| 4 | $-0.114176131+0.600838983i$ | 0.0762 | $-0.17995014+0.68137806i$ | 3.9e-05 | $-0.41435050+1.56893097i$ |
+| 5 | $-0.144237943+0.635827711i$ | 0.0301 | $-0.17142134+0.66766565i$ | 1.8e-05 | $-0.39471222+1.53735698i$ |
+| 6 | $-0.156629059+0.649790783i$ | 0.0114 | $-0.16725026+0.66187289i$ | 6.6e-06 | $-0.38510796+1.52401864i$ |
+| 7 | $-0.161463139+0.655123442i$ | 0.00421 | $-0.16545644+0.65958022i$ | 2.6e-06 | $-0.38097753+1.51873957i$ |
+| 8 | $-0.163281718+0.657099837i$ | 0.00152 | $-0.16474694+0.65871124i$ | 7.6e-07 | $-0.37934385+1.51673868i$ |
+| 9 | $-0.163948517+0.657816558i$ | 0.00054 | $-0.16447535+0.65838925i$ | 2.2e-07 | $-0.37871850+1.51599727i$ |
+| 10 | $-0.164188382+0.658072209i$ | 0.00019 | $-0.16437499+0.65827348i$ | 1.5e-07 | $-0.37848741+1.51573070i$ |
+| 11 | $-0.164273406+0.658162228i$ | 6.6e-05 | $-0.16433878+0.65823221i$ | 4e-08 | $-0.37840403+1.51563567i$ |
+| 12 | $-0.164303196+0.658193595i$ | 2.28e-05 | $-0.16432588+0.65821777i$ | 8.5e-09 | $-0.37837432+1.51560243i$ |
+| 13 | $-0.164313532+0.658204431i$ | 7.8e-06 | $-0.16432135+0.65821270i$ | 3e-09 | $-0.37836388+1.51559075i$ |
+| 14 | $-0.164317091+0.658208148i$ | 2.66e-06 | $-0.16431976+0.65821097i$ | 1.6e-09 | $-0.37836024+1.51558676i$ |
+| 15 | $-0.164318308+0.658209416i$ | 9e-07 | $-0.16431922+0.65821037i$ | 5.6e-10 | $-0.37835898+1.51558539i$ |
+| 16 | $-0.164318723+0.658209844i$ | 3.04e-07 | $-0.16431903+0.65821017i$ | 1.5e-10 | $-0.37835855+1.51558492i$ |
+| 17 | $-0.164318861+0.658209991i$ | 1.02e-07 | $-0.16431896+0.65821010i$ | 5.5e-11 | $-0.37835840+1.51558476i$ |
+
+In units of $f_1(1;0)/\pi$ the last deterministic slopes are $-2.99999980+0.00000012i$ for the subtracted rainbow and $1.00000006+0.00000004i$ for the residual OS term. Of the candidate multipliers $0,-1,-1.5,-2.5,-3$, the closest is over $0.1696$ away in the unscaled complex slope, compared with $1.02\times10^{-7}$ for $-2$. These finite differences test convergence independently. The limit of a ratio in (1) alone would not imply convergence of successive differences.
+
+`integral.py 18 8` adds the crossed and bubble **differences** to the deterministic result, using eight independent scrambled Sobol sets of $2^{18}$ points. For (3) put the shorter span first and double the ordered sector. Reflection exchanges $(s_1,v)$ with $(s_3,w)$, reversing the open word and interchanging photon labels. Equivalently take the Dirac adjoint for real proper times, reverse the times' signs in the evolution and complex conjugate the scalar phases. The reversed trace has the same scalar continuation (or check the direct source polynomials). Ordering avoids cancellations from carrying a long initial translation through the short interval. Both spans are sampled logarithmically in $1+D_i$, with upper cutoff $64r_{\min}^{-2/\nu}$, $r_{\min}=10^{-18}$. Photon times use a rational map to the full ray at the appropriate field or vacuum scale. The bubble uses the same long-duration mapping and (20). The standard error in the table measures variation between scrambles of the normalized slope only. Truncation, roundoff and deterministic quadrature errors are separate. Tiny individual bubble differences at the last masses are below the useful precision of the full sum. The optional `--legacy` mode retains the original independent five-variable diagnostic over its short mass range. None of the numerical rows is used as a premise in the proof.
 
 ## Literature comparison and sources examined
 

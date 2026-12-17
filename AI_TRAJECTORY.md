@@ -1,16 +1,14 @@
-# AI Trajectory — PC-847 (Uncancelled Two-Loop Infrared Divergence of the Feynman-Gauge Tree-Shell 1PI Electron Mass Operator in a Constant Crossed Field)
+# AI Trajectory — PC-847 (Two-Loop Infrared Obstruction on the Tree Mass Shell in Constant-Crossed-Field QED)
 
 Date: 2026-12-17 UTC
 Model: GPT-6 series (xhigh)
-Full redacted session record: [`trace/session_trace.jsonl`](trace/session_trace.jsonl) (683 chronological events, `2026-12-17T12:26:24.810Z` to `2026-12-17T13:48:40.449Z`, carrying original per-event millisecond UTC wall-clock timestamps from the local session log)
+Full redacted session record: [`trace/session_trace.jsonl`](trace/session_trace.jsonl) (1023 chronological events from `2026-12-17T12:26:24.810Z` to `2026-12-17T17:36:16.666Z`, carrying original per-event millisecond UTC wall-clock timestamps recovered from local session logs)
 
 ## Chronological Summary of Working Sessions
 
-1. **Multiplicative renormalization and tree-shell counterterm analysis (`2026-12-17T12:26:24.810Z` – Stage 1)**:
-   - Analyzed the prescribed Feynman-gauge ($\xi = 1$), zero-field ($F = 0$) on-shell renormalized tree-shell ($p^2 = m^2$) 1PI loop expansion $\mathcal{M}(\chi; \mu_\gamma) = m^2 \sum_{L=1}^\infty \alpha^L f_L(\chi; \mu_\gamma)$ with $r = \mu_\gamma / m > 0$.
-   - Established that external tree-shell projection eliminates $\delta Z_2(\mu_\gamma)(\slashed{p} - m)$ while the internal vertex and fermion wave-function counterterms combine with local inner-loop UV subtractions $Z_R, Z_X$ to yield $(z + Z_R - 2 Z_X) f_1(\chi; r m) = (\frac{1}{\pi}\ln(1/r) + O(1)) f_1(\chi; 0)$.
-2. **Two-loop proper-time reduction, outer soft rainbow, and $O(1)$ crossed/polarization bounds (Stage 2)**:
-   - Reduced the rainbow and crossed two-photon 1PI graphs to Volkov/Ritus proper-time integrals, proved the height-variance cubic-phase bound $B \ge \frac{1}{3}\sum_{i=1}^2 x_i (v_i x_i)^3$ (covering backward middle-electron segments in the crossed graph), and proved $\Delta X_* = O(1)$ and $\mathcal{B} = O(1)$ uniformly as $r \downarrow 0$.
-   - Proved that Lorentz spin rotation $L(t) = 1 + 2 t f + 2 t^2 f^2$ and cubic field phase $e^{-i\chi^2 S^4/(3v)}$ across outer duration $S = s_1 + s_3$ yield $-\frac{6}{\pi}\frac{dS}{S}$ over the halved logarithmic window $1 \le |S| \le r^{-1/2}$, giving $-\frac{3}{\pi} f_1(\chi; 0)\ln(1/r)$ and net limit $\lim_{r\downarrow 0} f_2(\chi; r m) / \ln(1/r) = -\frac{2}{\pi} f_1(\chi; 0)$.
-3. **Elementary witness at $\chi = 10^8$, symbolic regression checks, and Lean 4.35.0 formalization (`2026-12-17T13:48:40.449Z` – Stage 3)**:
-   - Proved $\operatorname{Re}(\pi e^{i\pi/3}\chi^{-2/3} f_1(10^8; 0)) > 1/2 > 0$ by elementary bounds, verified one-interval characteristic (8), free-Gaussian rank-one moments (20)/(22), Clifford traces, and singular limits in `verify_pc847.py`, formalized 4 theorems in `PC847.lean` under Lean 4.35.0 (standard axioms only), and ran Sobol proper-time quadrature checks in `integral.py`.
+1. **Formulation, two-loop worldline/Schwinger decomposition, and discovery of the uncancelled $-\frac{2}{\pi} f_1(\chi; 0)\ln(m/\mu_\gamma)$ tree-shell divergence (`Stage 1`)**:
+   - Analyzed the `PC-847` Feynman-gauge, zero-field-on-shell-renormalized, tree-shell ($p^2 = m^2$) two-loop 1PI spin-averaged coefficient $f_2(\chi; \mu_\gamma)$, isolating the $-\frac{3}{\pi} f_1(\chi; 0)\ln(1/r)$ outer soft-rainbow divergence against the $+\frac{1}{\pi} f_1(\chi; 0)\ln(1/r)$ vacuum on-shell wavefunction/vertex residue and proving $O_\chi(1)$ infrared finiteness of the crossed-vertex and polarization-bubble topologies.
+2. **Sign-convention verification and Ward-identity polarization repair (`Stage 2`)**:
+   - Verified the ordered characteristic commutator representation (Eq. (8)) and the massive polarization-bubble Ward reduction (`moments.py` / `integral.py`), confirming invariance of the leading $-\frac{2}{\pi} f_1(\chi; 0)$ logarithmic coefficient.
+3. **Independent Mellin-residue derivation, 16-decade deterministic finite-$r$ convergence (`10^-2` to `10^-18`), verbatim clause analysis, and 5-theorem Lean 4.35.0 formalization (`Stage 3`)**:
+   - Added an independent off-shell Mellin-residue derivation of the $-\frac{3}{\pi}$ outer soft-rainbow coefficient alongside proper-time factorization, implemented deterministic finite-$r$ quadrature across 16 decades (`verify_soft_rainbow_convergence.py`, converging to `-0.164318861 + 0.658209991i` against the exact massless target `-0.164318933 + 0.658210063i` at $\chi = 1$), proved $\operatorname{Im} f_1(\chi; 0) < 0$ for all $\chi > 0$, documented verbatim `PC-847` clauses and Eq. (8)/bubble sign conventions, and verified 5 Lean 4.35.0 theorems in `PC847.lean`.

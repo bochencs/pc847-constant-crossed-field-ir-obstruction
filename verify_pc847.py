@@ -5,13 +5,18 @@ Verifies the one-interval characteristic and spin factors (8), free rank-one Gau
 (20) and (22), Clifford traces, polarization identity (18)-(19), UV/soft rational-function limits,
 and compiles PC847.lean under Lean 4.35.0 (standard axioms only).
 """
+import sys
+from pathlib import Path
+base=Path(__file__).resolve().parent
+sys.path.insert(0,str(base))
+import integral
+import verify_soft_rainbow_convergence as soft
 import sympy as sy
 from sympy.physics.matrices import mgamma
 from fractions import Fraction
 from sympy.polys.fields import field
 from sympy.polys.domains import QQ_I
 import subprocess
-from pathlib import Path
 if not __debug__:
     raise RuntimeError("Use assertions (remove -O).")
 g=[mgamma(i) for i in range(4)]
@@ -184,7 +189,7 @@ def angular():
     assert sy.cancel(sy.integrate((z-x*y)**2/x,(y,0,l))-x*l**3/12-l*(z-x*l/2)**2/x)==0
 angular()
 print('Flow, variance and logarithmic normalization checks passed',flush=True)
-# Generated translation moments, embedded to keep the exact checker autonomous.
+# Generated translation moments, embedded with the imaginary unit in the exact coefficient domain.
 img=QQ_I(0,1)
 def A(a,b,c,v,w,F,unit=1):
  t0=a + c
@@ -864,13 +869,164 @@ def test_moments():
             assert vanishes(na/scale-2) and vanishes(nz/scale)
 test_moments()
 print('Exact rational-function UV and soft limit tests passed',flush=True)
-base=Path(__file__).resolve().parent
+# The exact checker and the numerical module must use the same words.
+assert (base/'moments.py').read_text().replace('1j','img').strip() in Path(__file__).read_text()
+
+def check_ordering_and_ward():
+    # Compose two translations plus their linear gauge potentials on a
+    # characteristic, keeping independent a and n projections.
+    ai,aj,ni,nj=sy.symbols('ai aj ni nj')
+    ordered=-2*(ai*ni+aj*(2*ni+nj))
+    combined=-2*(ai+aj)*(ni+nj)
+    assert sy.expand(ordered-combined+2*(ni*aj-ai*nj))==0
+    assert (I+p)*n*(I+p)*n*(I+p)==4*(I+p)
+    # Vertex, electron, photon, insertion and Gaussian factors for M.
+    j=sy.I
+    def pref(vertices,electrons,photons,loops):
+        return (j**vertices*j**electrons*(-j)**photons/(-j)*
+                (-j)**(electrons+photons)*(-j)**loops)
+    assert (pref(2,1,1,1),pref(4,3,2,2),-j*pref(2,2,1,1))==(1,-j,-j)
+    assert -j**2*(j*(-j))**2*(-j)==-j  # closed loop, incl. Fermi sign
+    assert ((-j)*(-j))*(-j)==j  # extra photon and loop
+    assert (want*eta*k).applyfunc(sy.expand)==sy.zeros(4,1)
+    assert (k.T*eta*want).applyfunc(sy.expand)==sy.zeros(1,4)
+    M=sy.Symbol('M')
+    assert sum([1,-2,1])==0 and sy.expand(1-2*M**2+(2*M**2-1))==0
+    # Longitudinal Ward identity. Use A=S0^-1, C=Sk^-1, U=Sk.
+    a,b,t=sy.symbols('a b t',commutative=False)
+    ward=sy.expand((a-b)*t*(a-b)).subs({b*t:1,t*b:1})
+    assert sy.expand(ward-a*t*a+2*a-b)==0
+    assert sy.expand(ward-(a*t*a-a)-(b-a))==0
+    v,r,gpart,pol=sy.symbols('v r gpart pol')
+    mass=sy.exp(-j*r*r*v)
+    scalar=-sy.cancel(sy.diff(v*mass,v)/mass)
+    assert scalar==-1+j*r*r*v
+    assert sy.expand(integral.ward_weight(v,r,gpart,pol)-scalar*gpart-j*v*pol)==0
+    assert sy.cancel(K/(K-r**2)**2-1/(K-r**2)-r**2/(K-r**2)**2)==0
+    l,s,shift=sy.symbols('l s shift')
+    first,second=integral.rank_traces(chi,l,s,x,1-x,shift,G)
+    for axis,trace in enumerate((first,second)):
+        expected=2*chi*l*s*x**3+2*shift*x**2-2*x**3-2*j/G
+        expected+=j*sy.diff(-2*lam**2,lam).subs(lam,x)/(2*G)
+        if not axis:
+            expected+=8*chi*l*s*x*(1-x)+4*l*l
+        assert sy.expand(trace-expected)==0
+    print('Ordered two-atom phase, transversality, Ward mass term and both implemented traces passed', flush=True)
+
+def check_integrability():
+    # Exact integrals of the last majorants in the large-time proof.
+    a,b,h,t,z=sy.symbols('a b h t z', positive=True)
+    bigger=sy.integrate(b/((1+b)**2*(1+a)**2),(a,b,sy.oo))
+    assert sy.integrate(2*bigger,(b,0,sy.oo))==1
+    assert sy.integrate(1/(1+a)**2,(a,1,sy.oo))==sy.Rational(1,2)
+    # Small bubble radius, with b=beta H. The second estimate uses t^2<=(t+b)^2.
+    assert sy.simplify(sy.integrate(t/(t+b)**3,(t,0,sy.oo))-1/(2*b))==0
+    assert sy.simplify(sy.integrate(1/(t+b),(t,0,1))-sy.log(1+1/b))==0
+    assert sy.integrate(-2*sy.log(t),(t,0,1))==2  # reflect the second endpoint
+    assert sy.integrate(h*(1-sy.log(h)),(h,0,1))==sy.Rational(3,4)
+    # z=a^nu/T0 gives the photon moment j! / a^(nu*(1+j)).
+    for j in (0,1):
+        assert sy.integrate(z**j*sy.exp(-z),(z,0,sy.oo))==sy.factorial(j)
+    for tail in (a**(-2),(1+a*a)/a**4, a**(-4)+(1+a*a)/a**6):
+        assert sy.integrate(tail,(a,1,sy.oo)).is_finite
+    print('Crossed and bubble majorant integrals finite (conditional on analytic bounds)',flush=True)
+
+def check_trace_table():
+    q,T,chi,l,j,k=sy.symbols('q T chi l j k')
+    R=q*p+l*a+j*g[2]+k*n
+    def tr(W):
+     return sy.factor(sum(eta[i,i]*sy.trace((I+p)*g[i]*W*(I-chi*T*N)*g[i]*(I+chi*T*q*N)) for i in range(4))/2)
+    assert [tr(W) for W in [I,n,chi*(R*N+N*R)/2,chi*R*N*R,chi*N]] == [
+        8,-4,-4*T*chi**2*q*(q+1),16*T*chi**2*q**2,0]
+    assert sy.diff(tr(R),k)==-4
+    x,b,M=sy.symbols('x b M')
+    y=1-x
+    p0=p+M*n
+    W=I+y*p0+y*x*b*chi*a-chi**2*b**2*x*y*(2-3*x)*n/3
+    word=sum((eta[i,i]*g[i]*W*(I-b*chi*N)*g[i]*(I+b*chi*y*N) for i in range(4)),sy.zeros(4))
+    trial=4*I-2*y*p0+4*y*(3-2*x)*chi**2*b**2*n/3+4*b*y*chi*N-y*(2-x)*b*chi*(p0*N+N*p0)
+    assert (trial-word).applyfunc(sy.expand)==sy.zeros(4)
+    print('Off-shell inner Clifford word and outer trace table passed',flush=True)
+
+def check_columns():
+    # Compare the six implemented coefficients with the unexpanded
+    # operator sandwich after D -> 1+i/d. The inner cubic E is independent.
+    t,T,q,z,F,E,P=sy.symbols('t T q z F E P')
+    x=z/(1+z)
+    y=1-x
+    d=T-t
+    j=sy.I
+    u=1-q
+    V=u/T
+    K=4*F*t**2*(3+z)/3
+    kap=F*z*t**3/3
+    D=1+j/d
+    A=4*(1+x)
+    body=8*(4+4*x*D+2*q**2*K)+(8-2*y*(1+D)+2*q**2*K)*(P-8-4*kap*q*V)
+    body+=-8*j*q*K*V-4*q*K*(1-D)
+    body+=t*((8-2*(2-x)*(1+D))*(-4*F*q*T*(q+1))+32*x*F*q**2*T)
+    local=A*(T*P+4*j)-2*j*y*P
+    cols=soft.columns(t,q,F,E,x*E,z*E,z*z*E,A,y,j)
+    assert sy.cancel(sum(a*b for a,b in zip(cols,(T*P,P,1,V,T,T*T)))-d*E*body+local)==0
+    print('All six finite-mass quadrature coefficients match the unsimplified sandwich',flush=True)
+
+def check_reduction():
+    # Compare BEFORE integrating d by parts. The differential operator
+    # D-1 acts as -i times the d derivative, including the Gaussian.
+    # d stays indeterminate, with several choices of the other ratios.
+    domain,d=field("d",QQ_I)
+    o=domain.one
+    j=img
+    def deriv(f):
+        num,den=f.numer,f.denom
+        return f.new(num.diff(0)*den-num*den.diff(0),den**2)
+    for F0 in (0,1,2):
+        for m in (1,3):
+            F=o*F0
+            b,w,v=o*m,o*(m+2),o*(m+1)
+            h=b+w
+            x=b/h
+            y=w/h
+            K=4*y*(3-2*x)*(b*F)**2/3
+            kap=F**2*x*b**3*y**2/3
+            args=(d/(m+2),b,d*(m+1)/(m+2),v,w,F,o)
+            for tag,word in [('R',R),('A',A),('Z',Z)]:
+                phase,U,N=word(*args)
+                T=d+b*y if tag=='R' else d
+                G=T+v
+                q=v/G
+                u=T/G
+                ph=-u*T*(1+(F*q*T)**2/3)
+                B=4*(-q+2*q*(3-2*u)*(F*T)**2/3)
+                if tag=='R':
+                    ph-=x*b+kap*q**2
+                    B-=4*kap*q/G
+                    core=8*(4+4*x+2*q**2*K)+(8-4*y+2*q**2*K)*B-8*j*q*K/G
+                    core+=b*y*(4*x*(-4*F**2*q*T*(q+1))+32*x*F**2*q**2*T)
+                    coef=32*x-2*y*B+4*q*K+8*(2-x)*b*y*F**2*q*T*(q+1)
+                elif tag=='A':
+                    core=16+2*B
+                    coef=o*8
+                else:
+                    core=o*0
+                    coef=8+B
+                assert phase==ph and U==G*(h if tag=='R' else o)
+                assert N==core+coef*deriv(ph)-j*(deriv(coef)-2*coef/G),tag
+            assert X(*args)==X(args[2],b,args[0],w,v,F,o)
+    print('Pre-integration-by-parts R,A,Z and crossed reflection passed on exact rational families',flush=True)
+
+check_ordering_and_ward()
+check_integrability()
+check_trace_table()
+check_columns()
+check_reduction()
+
 proc=subprocess.run(['/bin/sh','check_lean.sh'],cwd=base,text=True,
                     stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
 print(proc.stdout,end='',flush=True)
 assert proc.returncode==0 and 'version 4.35.0' in proc.stdout
 assert 'sorryAx' not in proc.stdout and 'warning:' not in proc.stdout
-for thm in ('schur_lower','interval_moment','soft_moment','no_finite_limit'):
+for thm in ('schur_lower','interval_moment','soft_moment','halved_window','no_finite_limit'):
     assert f"'{thm}' depends on axioms: [propext, Classical.choice, Quot.sound]" in proc.stdout, thm
-print('Lean 4.35.0 kernel accepted PC847.lean (4 theorems, standard axioms only)')
+print('Lean 4.35.0 kernel accepted PC847.lean (5 theorems, standard axioms only)')
 print('ALL VERIFICATION CHECKS PASSED')

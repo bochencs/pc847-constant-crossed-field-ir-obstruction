@@ -27,6 +27,16 @@ theorem soft_moment (a x v : ℝ) (ha : 0 ≤ a) (hv : a ≤ v)
     (by positivity : 0 ≤ a^3) (by nlinarith : 0 ≤ 2*((a+v)*x))
   nlinarith
 
+/-- Log length with upper endpoint sqrt(1/r), then add the OS contribution.
+    Apply to each real component with q = component of f1 / pi. -/
+theorem halved_window (r q : ℝ) (hr : 0 < r) :
+    Real.log (Real.sqrt (1/r)) = Real.log (1/r) / 2 ∧
+    (-6*q) * Real.log (Real.sqrt (1/r)) + q * Real.log (1/r) =
+      (-2*q) * Real.log (1/r) := by
+  have hw : Real.log (Real.sqrt (1/r)) = Real.log (1/r) / 2 := by
+    rw [Real.log_sqrt (by positivity)]
+  exact ⟨hw, by rw [hw]; ring⟩
+
 theorem no_finite_limit (F Z R X B : ℝ → ℂ) (q : ℂ) (hq : q ≠ 0)
     (defF : ∀ t, F t = Z t + R t + X t + B t)
     (hz : Tendsto (fun t => Z t / (t : ℂ)) atTop (𝓝 q))
@@ -49,5 +59,6 @@ theorem no_finite_limit (F Z R X B : ℝ → ℂ) (q : ℂ) (hq : q ≠ 0)
 #print axioms schur_lower
 #print axioms interval_moment
 #print axioms soft_moment
+#print axioms halved_window
 #print axioms no_finite_limit
 
